@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ai la trieu phu </title>
+
+    <link rel="stylesheet" href="duan.css">
+
+</head>
+<body>
+<div class="game">
+    <div id="questionBox">
+        <h2 id="question"></h2>
+    </div>
+    <div class="answers">
+        <button class="answer" id="btnA" onclick="checkAnswer('a')">A</button>
+        <button class="answer" id="btnB" onclick="checkAnswer('b')">B</button>
+        <button class="answer" id="btnC" onclick="checkAnswer('c')">C</button>
+        <button class="answer" id="btnD" onclick="checkAnswer('d')">D</button>
+    </div>
+    <div class="helps">
+        <button id="help5050">50:50</button>
+        <button id="helpAudience">Hỏi Khán giả</button>
+        <button id="helpcall">Gọi điện</button>
+    </div>
+<!--    hiển thị trợ giúp-->
+    <div id="audienceBox"></div>
+    <div id="callBox"></div>
+<!--    Bảng tiền-->
+    <div id="moneyBox">
+        <h3>Mức tiền hiện tại</h3>
+        <h2 id="money">0đ</h2>
+    </div>
+</div>
+<script src="duan.js"></script>
+
+
+</body>
+</html>

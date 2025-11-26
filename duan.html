@@ -2,38 +2,52 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Ai la trieu phu </title>
-
+    <title>Ai Là Triệu Phú</title>
     <link rel="stylesheet" href="duan.css">
-
+    <link rel="icon" type="image/png" href="logo.png">
 </head>
 <body>
-<div class="game">
-    <div id="questionBox">
-        <h2 id="question"></h2>
+<div class="game-container">
+    <div class="money-ladder-box">
+        <h3>Cây Tiền Thưởng</h3>
+        <ul id="moneyLadder">
+        </ul>
     </div>
-    <div class="answers">
-        <button class="answer" id="btnA" onclick="checkAnswer('a')">A</button>
-        <button class="answer" id="btnB" onclick="checkAnswer('b')">B</button>
-        <button class="answer" id="btnC" onclick="checkAnswer('c')">C</button>
-        <button class="answer" id="btnD" onclick="checkAnswer('d')">D</button>
+
+    <div class="game-content">
+        <div id="timerBox">30</div>
+
+        <div id="questionBox">
+            <h2 id="question">Đang tải câu hỏi...</h2>
+        </div>
+
+        <div class="answers">
+            <button class="answer" id="btnA" onclick="checkAnswer('a')">A</button>
+            <button class="answer" id="btnB" onclick="checkAnswer('b')">B</button>
+            <button class="answer" id="btnC" onclick="checkAnswer('c')">C</button>
+            <button class="answer" id="btnD" onclick="checkAnswer('d')">D</button>
+        </div>
+
+        <div class="helps">
+            <button id="help5050">50:50</button>
+            <button id="helpAudience" onclick="useAudienceHelp()">Hỏi Khán giả</button>
+            <button id="helpCall" onclick="useCallHelp()">Gọi điện</button>
+        </div>
+
+        <div id="audienceBox" class="help-display"></div>
+        <div id="callBox" class="help-display"></div>
     </div>
-    <div class="helps">
-        <button id="help5050">50:50</button>
-        <button id="helpAudience">Hỏi Khán giả</button>
-        <button id="helpcall">Gọi điện</button>
-    </div>
-<!--    hiển thị trợ giúp-->
-    <div id="audienceBox"></div>
-    <div id="callBox"></div>
-<!--    Bảng tiền-->
-    <div id="moneyBox">
-        <h3>Mức tiền hiện tại</h3>
-        <h2 id="money">0đ</h2>
+
+    <div id="finalResult" style="display:none;">
+        <h2>Kết quả chung cuộc</h2>
+        <p id="resultText"></p> <button onclick="resetGame(true)">Chơi Lại</button>
     </div>
 </div>
+
+<div class="storage-controls">
+    <button onclick="resetGame(true)">Bắt đầu game mới</button>
+</div>
+
 <script src="duan.js"></script>
-
-
 </body>
 </html>

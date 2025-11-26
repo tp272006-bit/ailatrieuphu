@@ -1,114 +1,170 @@
-/*giao diện web*/
+/* Giao diện chung */
 body {
-    background: #001f3f; /* Màu nền xanh đậm chính */
+    background: #001f3f;
     font-family: Arial, sans-serif;
     color: white;
     text-align: center;
     margin: 0;
-    padding: 0;
+    padding: 20px 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Căn giữa theo chiều dọc */
-    align-items: center; /* Căn giữa theo chiều ngang */
+    align-items: center;
 }
-/*khung game*/
-.game {
+
+/* Container chính chứa cả 2 cột */
+.game-container {
+    display: flex; /* Dùng Flexbox để dàn hàng ngang */
+    flex-direction: row; /* Xếp theo hàng ngang (Trái -> Phải) */
+    justify-content: center; /* Căn giữa màn hình */
+    align-items: flex-start; /* Căn thẳng hàng bên trên */
     width: 90%;
-    max-width: 800px; /* Chiều rộng tối đa */
-    margin: auto;
-    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 30px; /* Khoảng cách giữa cột tiền và cột câu hỏi */
 }
-/*khung câu hỏi*/
-#questionBox {
-    background: #003366;/* Màu nền xanh */
-    padding : 20px 40px;
-    border-radius : 15px; /* bo góc */
-    margin-bottom: 30px;
-    border: 1px solid #00c6ff; /* Thêm viền xanh nhạt */
+
+/* Cột bên Trái: Cây tiền thưởng */
+.money-ladder-box {
+    width: 250px; /* Cố định chiều rộng cột tiền */
+    flex-shrink: 0; /* Không cho cột tiền bị co lại */
+    background: #003366;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    position: sticky; /* Giữ cố định khi cuộn chuột */
+    top: 20px;
 }
-#question {
+
+/* Cột bên Phải: Nội dung câu hỏi */
+.game-content {
+    flex-grow: 1; /* Chiếm hết phần không gian còn lại */
+    max-width: 800px;
+}
+
+/* Style cho danh sách tiền */
+.money-ladder-box h3 {
+    color: #ffcc00;
+    margin-top: 0;
+    border-bottom: 1px solid white;
+    padding-bottom: 10px;
+}
+#moneyLadder {
+    list-style: none;
+    padding: 0;
     margin: 0;
-    font-size: 20px;
+    display: flex;
+    flex-direction: column-reverse; /* Đảo ngược để câu 15 lên đầu, câu 1 dưới đáy (hoặc ngược lại tùy ý thích) */
+    /* Nếu muốn câu 15 ở trên cùng thì xóa dòng flex-direction này đi và sửa vòng lặp trong JS */
 }
-/*khung chứa đáp án*/
-.answers {
-    display: grid; /* Sử dụng Grid cho layout 2x2 */
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-/*ô đáp án*/
-.answer {
-    padding: 15px;
-    font-size: 18px;
-    border-radius: 40px; /* Bo tròn mạnh hơn giống game show */
-    cursor: pointer;
-    background: #004488; /* Màu nền xanh đậm cho đáp án */
+#moneyLadder li {
+    padding: 8px 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    background: #004488;
     color: white;
-    border: 2px solid #00c6ff; /* Viền nổi bật */
-    transition: all 0.2s;
-    text-align: left; /* Căn trái cho đáp án */
+    font-weight: bold;
+    text-align: right;
+    border: 1px solid transparent;
+}
+
+/* Các trạng thái của mốc tiền */
+#moneyLadder li.passed { background: #4CAF50; } /* Đã qua */
+#moneyLadder li.current {
+    background: #ffcc00; /* Nền vàng */
+    color: #001f3f !important; /* Chữ màu xanh đậm (Bắt buộc) */
+    font-weight: bold;
+    transform: scale(1.1);
+    border: 2px solid white;
+}/* Đang chơi */
+
+/* Các mốc quan trọng (5, 10, 15) */
+#moneyLadder li:nth-child(5), /* Đếm từ dưới lên hoặc trên xuống tùy logic render */
+#moneyLadder li:nth-child(10),
+#moneyLadder li:nth-child(15) {
+    color: #ffcc00;
+}
+
+/* Khung câu hỏi & Đáp án (Giữ nguyên hoặc chỉnh đẹp hơn) */
+#questionBox {
+    background: #003366;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 2px solid #00c6ff;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.answer {
+    padding: 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    background: #004488;
+    color: white;
+    border: 1px solid #00c6ff;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: left;
 }
 .answer:hover:enabled {
-    background: #ffcc00; /* Màu vàng khi hover */
+    background: #ffcc00;
     color: #001f3f;
-    transform: scale(1.02);
 }
-.answer:disabled {
-    opacity: 0.3; /* Làm mờ khi bị loại bỏ bởi 50:50 */
-    cursor: default;
-}
+.answer:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/*nút trợ giúp*/
-.helps {
-    margin-top: 30px;
-    display: flex;
-    justify-content: space-around;
-    gap: 15px;
-}
+/* Nút trợ giúp */
+.helps { display: flex; gap: 15px; margin-top: 30px; }
 .helps button {
-    padding: 10px 20px;
-    background: #444444; /* Màu xám cho nút trợ giúp */
-    color: white;
-    border: 1px solid white;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background 0.2s;
-    flex-grow: 1; /* Chia đều không gian */
-}
-.helps button:hover:enabled {
-    background: #777777;
-}
-.helps button:disabled {
-    background: #003366; /* Đổi màu khi đã dùng */
-    color: #aaaaaa;
-    cursor: default;
-}
-
-
-/*hiển thị trợ giúp*/
-#audienceBox , #callBox  {
-    margin-top: 20px;
-    background: #004488 ;
+    flex: 1;
     padding: 15px;
-    border-radius: 10px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: #555;
+    color: white;
+}
+.help-display {
+    margin-top: 20px;
+    padding: 15px;
+    background: #002244;
+    border: 1px solid #ffcc00;
     display: none;
+    color: #ffcc00;
     font-size: 18px;
-    border: 1px solid #ffcc00; /* Viền vàng nổi bật */
 }
-/* Bảng tiền */
-#moneyBox {
-    margin-top: 25px;
-    padding: 10px 0;
-    border-top: 1px solid #444;
-    border-bottom: 1px solid #444;
+
+/* Đồng hồ */
+#timerBox {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #222;
+    border: 3px solid #ff0000;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
 }
-#moneyBox h3 {
-    margin-bottom: 5px;
-}
-#money {
-    color: #ffcc00; /* Màu vàng cho số tiền */
-    font-size: 32px;
-    margin-top: 0;
+#finalResult {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 31, 63, 0.95);
+    padding: 40px;
+    border: 3px solid #ffcc00;
+    border-radius: 20px;
+    z-index: 100;
+    text-align: center;
 }
